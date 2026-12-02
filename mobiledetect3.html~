@@ -1,0 +1,22 @@
+<html>
+<head>
+<script>
+function checkIsMobile() {
+	const isMobile = window.matchMedia("(pointer: coarse)").matches;
+   
+   if (isMobile) {
+   	alert(`Device has a touch screeen interface`);
+   }
+}
+</script>
+</head>
+<body>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    alert('The DOM is fully loaded! You can safely manipulate elements now.');
+    // Your code here
+    checkIsMobile();
+  });
+</script>
+</body>
+</html>

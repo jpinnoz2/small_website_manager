@@ -1,0 +1,26 @@
+<html>
+<head>
+<script>
+function checkIsMobile() {
+  // Checks if the viewport width is 768px or less
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  
+  if (isMobile) {
+    alert("Mobile viewport detected");
+    // Insert your mobile-specific logic here
+  } else {
+    alert("Desktop viewport detected");
+  }
+}
+</script>
+</head>
+<body>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('The DOM is fully loaded! You can safely manipulate elements now.');
+    // Your code here
+    checkIsMobile();
+  });
+</script>
+</body>
+</html>

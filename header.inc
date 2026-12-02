@@ -13,7 +13,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" AND $_POST['submitCode']=="Log_Out") {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Small Website Manager</title>
+<?php
+		$query = "SELECT Value FROM Globals WHERE Global='Website Name'";
+		$result = mysqli_query($cxn,$query) or die ("Couldn't execute query.");
+		if ($row = mysqli_fetch_assoc($result))
+		{
+			$websiteName = $row['Value'];
+			//echo $websiteName."\r\n";
+		} else {
+			$message .= "Website Name not found. Check site settings.";		
+		}
+		echo "<title>$websiteName</title>";
+?>
 	<!-- <meta charset="utf-8"> -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="desktop.css">
@@ -22,15 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" AND $_POST['submitCode']=="Log_Out") {
 <body>
 	<header>
 <?php
-		$query = "SELECT Value FROM Globals WHERE Global='Website Name'";
-		$result = mysqli_query($cxn,$query) or die ("Couldn't execute query.");
-		if ($row = mysqli_fetch_assoc($result))
-		{
-			$websiteName = $row['Value'];
-			echo $websiteName."\r\n";
-		} else {
-			$message .= "Website Name not found. Check site settings.";		
-		}
+	echo $websiteName."\r\n";
 ?>
 	<hr>
 	</header>
